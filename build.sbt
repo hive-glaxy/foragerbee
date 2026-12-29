@@ -7,7 +7,7 @@ val hasGithubToken = sys.env.contains("GITHUB_TOKEN")
 val publishSettings = if (hasGithubToken) Seq(
   ThisBuild / githubOwner      := "hive-glaxy",
   ThisBuild / githubRepository := "foragerbee"
-) else Seq(credentials := Nil)
+) else Seq(credentials := Nil, githubSuppressPublicationWarning := true)
 
 val hiveUtilsVersion = "0.2.0"
 val queenVersion = "0.2.0"
