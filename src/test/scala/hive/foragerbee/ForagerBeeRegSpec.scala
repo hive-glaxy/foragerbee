@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.queen._
+
 import chisel3._
 import chisel3.util._
 import chisel3.simulator.EphemeralSimulator._

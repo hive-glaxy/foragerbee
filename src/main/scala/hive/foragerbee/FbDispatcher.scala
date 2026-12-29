@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee 命令调度器 —— 单队列入口 + 地址冲突检查 + 通道能力匹配派发。
   *
   * 结构：

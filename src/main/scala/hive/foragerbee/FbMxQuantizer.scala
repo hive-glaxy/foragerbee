@@ -1,3 +1,5 @@
+package hive.foragerbee
+
 /** ForagerBee MXFP8 量化器 —— 将 FP32/FP16/BF16 源数据按块量化为
   * MXFP8（E4M3/E5M2）元素 + 每块一个 E8M0 共享 scale。
   *

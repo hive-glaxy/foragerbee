@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee 写端口共享仲裁器。
   *
   * 允许多个引擎的写突发（burst）交织地分配到多个物理写端口上，

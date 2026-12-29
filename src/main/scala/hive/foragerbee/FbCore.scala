@@ -1,3 +1,9 @@
+package hive.foragerbee
+
+import hive.utils._
+
+import hive.queen._
+
 import chisel3._
 import chisel3.util._
 

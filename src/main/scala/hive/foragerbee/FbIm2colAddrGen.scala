@@ -1,3 +1,5 @@
+package hive.foragerbee
+
 /** ForagerBee im2col 地址/控制序列生成器。
   *
   * 独立的纯控制模块，不包含数据路径。根据 im2col 卷积展开参数，

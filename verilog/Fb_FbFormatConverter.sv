@@ -43,34 +43,34 @@
     `define INIT_RANDOM_PROLOG_
   `endif // RANDOMIZE
 `endif // not def INIT_RANDOM_PROLOG_
-module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-  input          clock,	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-                 reset,	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-  output         io_in_ready,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input          io_in_valid,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input  [255:0] io_in_bits,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input  [5:0]   io_inBytes,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input          io_inLast,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-                 io_out_ready,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  output         io_out_valid,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  output [255:0] io_out_bits,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  output [5:0]   io_outBytes,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input  [3:0]   io_cfg_srcFmt,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-                 io_cfg_dstFmt,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-  input          io_cfg_enable,	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-                 io_flush	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
+module Fb_FbFormatConverter(	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+  input          clock,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+                 reset,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+  output         io_in_ready,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input          io_in_valid,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input  [255:0] io_in_bits,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input  [5:0]   io_inBytes,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input          io_inLast,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+                 io_out_ready,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  output         io_out_valid,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  output [255:0] io_out_bits,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  output [5:0]   io_outBytes,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input  [3:0]   io_cfg_srcFmt,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+                 io_cfg_dstFmt,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+  input          io_cfg_enable,	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+                 io_flush	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
 );
 
-  wire         _dstVec_15_T_1 = io_cfg_srcFmt == io_cfg_dstFmt;	// src/foragerbee/scala/main/FbFormatConverter.scala:94:65
-  wire         _dstVec_15_T_2 = io_cfg_srcFmt == 4'h0;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:44
-  wire         _dstVec_15_T_3 = io_cfg_srcFmt == 4'h1;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:58, :174:66
-  wire         _dstVec_15_T_5 = io_cfg_srcFmt == 4'h2;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:72, :174:66
-  wire         _dstVec_15_T_9 = io_cfg_dstFmt == 4'h0;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:44
-  wire         _dstVec_15_T_10 = io_cfg_dstFmt == 4'h1;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:58, :174:66
-  wire         _dstVec_15_T_12 = io_cfg_dstFmt == 4'h2;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:162:72, :174:66
+  wire         _dstVec_15_T_1 = io_cfg_srcFmt == io_cfg_dstFmt;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:65
+  wire         _dstVec_15_T_2 = io_cfg_srcFmt == 4'h0;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:44
+  wire         _dstVec_15_T_3 = io_cfg_srcFmt == 4'h1;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:58, :178:66
+  wire         _dstVec_15_T_5 = io_cfg_srcFmt == 4'h2;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:72, :178:66
+  wire         _dstVec_15_T_9 = io_cfg_dstFmt == 4'h0;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:44
+  wire         _dstVec_15_T_10 = io_cfg_dstFmt == 4'h1;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:58, :178:66
+  wire         _dstVec_15_T_12 = io_cfg_dstFmt == 4'h2;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:72, :178:66
   wire         effectiveBypass =
     ~io_cfg_enable | _dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
-    | ~(_dstVec_15_T_9 | _dstVec_15_T_10 | _dstVec_15_T_12);	// src/foragerbee/scala/main/FbFormatConverter.scala:94:{33,48,65,83}, :95:{5,39,42}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}
+    | ~(_dstVec_15_T_9 | _dstVec_15_T_10 | _dstVec_15_T_12);	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:{33,48,65,83}, :97:{5,39,42}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}
   wire [5:0]   srcElemBits =
     io_cfg_srcFmt == 4'hA
       ? 6'h4
@@ -78,7 +78,7 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
           ? 6'h8
           : io_cfg_srcFmt == 4'h9 | io_cfg_srcFmt == 4'h2 | io_cfg_srcFmt == 4'h1
               ? 6'h10
-              : 6'h20;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+              : 6'h20;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [5:0]   dstElemBits =
     io_cfg_dstFmt == 4'hA
       ? 6'h4
@@ -86,13 +86,13 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
           ? 6'h8
           : io_cfg_dstFmt == 4'h9 | io_cfg_dstFmt == 4'h2 | io_cfg_dstFmt == 4'h1
               ? 6'h10
-              : 6'h20;	// src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
-  wire         isCompression = srcElemBits > dstElemBits;	// src/foragerbee/scala/main/FbFormatConverter.scala:99:35, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
-  wire         isExpansion = srcElemBits < dstElemBits;	// src/foragerbee/scala/main/FbFormatConverter.scala:100:33, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
-  wire         _raw_T_30 = srcElemBits[5:2] == 4'h8;	// src/foragerbee/scala/main/FbFormatConverter.scala:101:34, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
-  wire [4:0]   srcElems = _raw_T_30 ? {1'h0, io_inBytes[5:2]} : io_inBytes[5:1];	// src/foragerbee/scala/main/FbFormatConverter.scala:94:33, :101:{21,34,55,72}
-  wire [31:0]  raw = _raw_T_30 ? io_in_bits[31:0] : {16'h0, io_in_bits[15:0]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_0_fp32_T_1 = raw[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+              : 6'h20;	// foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
+  wire         isCompression = srcElemBits > dstElemBits;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:101:35, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
+  wire         isExpansion = srcElemBits < dstElemBits;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:102:33, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
+  wire         _raw_T_30 = srcElemBits[5:2] == 4'h8;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:103:34, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
+  wire [4:0]   srcElems = _raw_T_30 ? {1'h0, io_inBytes[5:2]} : io_inBytes[5:1];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:33, :103:{21,34,55,72}
+  wire [31:0]  raw = _raw_T_30 ? io_in_bits[31:0] : {16'h0, io_in_bits[15:0]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_0_fp32_T_1 = raw[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_0_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw[15:0], 16'h0}
@@ -105,10 +105,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw[14:10])) ? 8'hFF : {3'h0, raw[14:10]} + 8'h70,
                   raw[9:0],
                   13'h0}}
-          : raw;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_0_converted_manRnd =
     {1'h0, dstVec_0_fp32[22:13]}
-    + {10'h0, dstVec_0_fp32[12] & ((|(dstVec_0_fp32[11:0])) | dstVec_0_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_0_fp32[12] & ((|(dstVec_0_fp32[11:0])) | dstVec_0_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_0 =
     (|srcElems)
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -139,9 +139,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_0_converted_manRnd[9:0]}}
                    : dstVec_0_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_1 = _raw_T_30 ? io_in_bits[63:32] : {16'h0, io_in_bits[31:16]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_1_fp32_T_1 = raw_1[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_1 = _raw_T_30 ? io_in_bits[63:32] : {16'h0, io_in_bits[31:16]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_1_fp32_T_1 = raw_1[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_1_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_1[15:0], 16'h0}
@@ -154,10 +154,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_1[14:10])) ? 8'hFF : {3'h0, raw_1[14:10]} + 8'h70,
                   raw_1[9:0],
                   13'h0}}
-          : raw_1;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_1;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_1_converted_manRnd =
     {1'h0, dstVec_1_fp32[22:13]}
-    + {10'h0, dstVec_1_fp32[12] & ((|(dstVec_1_fp32[11:0])) | dstVec_1_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_1_fp32[12] & ((|(dstVec_1_fp32[11:0])) | dstVec_1_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_1 =
     (|(srcElems[4:1]))
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -188,9 +188,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_1_converted_manRnd[9:0]}}
                    : dstVec_1_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_2 = _raw_T_30 ? io_in_bits[95:64] : {16'h0, io_in_bits[47:32]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_2_fp32_T_1 = raw_2[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_2 = _raw_T_30 ? io_in_bits[95:64] : {16'h0, io_in_bits[47:32]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_2_fp32_T_1 = raw_2[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_2_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_2[15:0], 16'h0}
@@ -203,10 +203,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_2[14:10])) ? 8'hFF : {3'h0, raw_2[14:10]} + 8'h70,
                   raw_2[9:0],
                   13'h0}}
-          : raw_2;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_2;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_2_converted_manRnd =
     {1'h0, dstVec_2_fp32[22:13]}
-    + {10'h0, dstVec_2_fp32[12] & ((|(dstVec_2_fp32[11:0])) | dstVec_2_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_2_fp32[12] & ((|(dstVec_2_fp32[11:0])) | dstVec_2_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_2 =
     srcElems > 5'h2
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -237,9 +237,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_2_converted_manRnd[9:0]}}
                    : dstVec_2_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_3 = _raw_T_30 ? io_in_bits[127:96] : {16'h0, io_in_bits[63:48]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_3_fp32_T_1 = raw_3[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_3 = _raw_T_30 ? io_in_bits[127:96] : {16'h0, io_in_bits[63:48]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_3_fp32_T_1 = raw_3[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_3_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_3[15:0], 16'h0}
@@ -252,10 +252,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_3[14:10])) ? 8'hFF : {3'h0, raw_3[14:10]} + 8'h70,
                   raw_3[9:0],
                   13'h0}}
-          : raw_3;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_3;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_3_converted_manRnd =
     {1'h0, dstVec_3_fp32[22:13]}
-    + {10'h0, dstVec_3_fp32[12] & ((|(dstVec_3_fp32[11:0])) | dstVec_3_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_3_fp32[12] & ((|(dstVec_3_fp32[11:0])) | dstVec_3_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_3 =
     (|(srcElems[4:2]))
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -286,9 +286,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_3_converted_manRnd[9:0]}}
                    : dstVec_3_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_4 = _raw_T_30 ? io_in_bits[159:128] : {16'h0, io_in_bits[79:64]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_4_fp32_T_1 = raw_4[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_4 = _raw_T_30 ? io_in_bits[159:128] : {16'h0, io_in_bits[79:64]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_4_fp32_T_1 = raw_4[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_4_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_4[15:0], 16'h0}
@@ -301,10 +301,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_4[14:10])) ? 8'hFF : {3'h0, raw_4[14:10]} + 8'h70,
                   raw_4[9:0],
                   13'h0}}
-          : raw_4;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_4;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_4_converted_manRnd =
     {1'h0, dstVec_4_fp32[22:13]}
-    + {10'h0, dstVec_4_fp32[12] & ((|(dstVec_4_fp32[11:0])) | dstVec_4_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_4_fp32[12] & ((|(dstVec_4_fp32[11:0])) | dstVec_4_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_4 =
     srcElems > 5'h4
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -335,9 +335,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_4_converted_manRnd[9:0]}}
                    : dstVec_4_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_5 = _raw_T_30 ? io_in_bits[191:160] : {16'h0, io_in_bits[95:80]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_5_fp32_T_1 = raw_5[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_5 = _raw_T_30 ? io_in_bits[191:160] : {16'h0, io_in_bits[95:80]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_5_fp32_T_1 = raw_5[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_5_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_5[15:0], 16'h0}
@@ -350,10 +350,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_5[14:10])) ? 8'hFF : {3'h0, raw_5[14:10]} + 8'h70,
                   raw_5[9:0],
                   13'h0}}
-          : raw_5;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_5;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_5_converted_manRnd =
     {1'h0, dstVec_5_fp32[22:13]}
-    + {10'h0, dstVec_5_fp32[12] & ((|(dstVec_5_fp32[11:0])) | dstVec_5_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_5_fp32[12] & ((|(dstVec_5_fp32[11:0])) | dstVec_5_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_5 =
     srcElems > 5'h5
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -384,9 +384,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_5_converted_manRnd[9:0]}}
                    : dstVec_5_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_6 = _raw_T_30 ? io_in_bits[223:192] : {16'h0, io_in_bits[111:96]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_6_fp32_T_1 = raw_6[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_6 = _raw_T_30 ? io_in_bits[223:192] : {16'h0, io_in_bits[111:96]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_6_fp32_T_1 = raw_6[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_6_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_6[15:0], 16'h0}
@@ -399,10 +399,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_6[14:10])) ? 8'hFF : {3'h0, raw_6[14:10]} + 8'h70,
                   raw_6[9:0],
                   13'h0}}
-          : raw_6;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_6;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_6_converted_manRnd =
     {1'h0, dstVec_6_fp32[22:13]}
-    + {10'h0, dstVec_6_fp32[12] & ((|(dstVec_6_fp32[11:0])) | dstVec_6_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_6_fp32[12] & ((|(dstVec_6_fp32[11:0])) | dstVec_6_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_6 =
     srcElems > 5'h6
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -433,9 +433,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_6_converted_manRnd[9:0]}}
                    : dstVec_6_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_7 = _raw_T_30 ? io_in_bits[255:224] : {16'h0, io_in_bits[127:112]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :105:51, :106:27, :107:{18,57}
-  wire         _dstVec_7_fp32_T_1 = raw_7[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_7 = _raw_T_30 ? io_in_bits[255:224] : {16'h0, io_in_bits[127:112]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :107:51, :108:27, :109:{18,57}
+  wire         _dstVec_7_fp32_T_1 = raw_7[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_7_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_7[15:0], 16'h0}
@@ -448,10 +448,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_7[14:10])) ? 8'hFF : {3'h0, raw_7[14:10]} + 8'h70,
                   raw_7[9:0],
                   13'h0}}
-          : raw_7;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_7;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_7_converted_manRnd =
     {1'h0, dstVec_7_fp32[22:13]}
-    + {10'h0, dstVec_7_fp32[12] & ((|(dstVec_7_fp32[11:0])) | dstVec_7_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_7_fp32[12] & ((|(dstVec_7_fp32[11:0])) | dstVec_7_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_7 =
     (|(srcElems[4:3]))
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -482,9 +482,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_7_converted_manRnd[9:0]}}
                    : dstVec_7_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_8 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[143:128]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_8_fp32_T_1 = raw_8[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_8 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[143:128]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_8_fp32_T_1 = raw_8[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_8_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_8[15:0], 16'h0}
@@ -497,10 +497,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_8[14:10])) ? 8'hFF : {3'h0, raw_8[14:10]} + 8'h70,
                   raw_8[9:0],
                   13'h0}}
-          : raw_8;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_8;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_8_converted_manRnd =
     {1'h0, dstVec_8_fp32[22:13]}
-    + {10'h0, dstVec_8_fp32[12] & ((|(dstVec_8_fp32[11:0])) | dstVec_8_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_8_fp32[12] & ((|(dstVec_8_fp32[11:0])) | dstVec_8_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_8 =
     srcElems > 5'h8
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -531,9 +531,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_8_converted_manRnd[9:0]}}
                    : dstVec_8_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_9 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[159:144]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_9_fp32_T_1 = raw_9[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_9 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[159:144]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_9_fp32_T_1 = raw_9[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_9_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_9[15:0], 16'h0}
@@ -546,10 +546,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_9[14:10])) ? 8'hFF : {3'h0, raw_9[14:10]} + 8'h70,
                   raw_9[9:0],
                   13'h0}}
-          : raw_9;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_9;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_9_converted_manRnd =
     {1'h0, dstVec_9_fp32[22:13]}
-    + {10'h0, dstVec_9_fp32[12] & ((|(dstVec_9_fp32[11:0])) | dstVec_9_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_9_fp32[12] & ((|(dstVec_9_fp32[11:0])) | dstVec_9_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_9 =
     srcElems > 5'h9
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -580,9 +580,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_9_converted_manRnd[9:0]}}
                    : dstVec_9_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_10 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[175:160]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_10_fp32_T_1 = raw_10[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_10 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[175:160]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_10_fp32_T_1 = raw_10[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_10_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_10[15:0], 16'h0}
@@ -595,10 +595,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_10[14:10])) ? 8'hFF : {3'h0, raw_10[14:10]} + 8'h70,
                   raw_10[9:0],
                   13'h0}}
-          : raw_10;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_10;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_10_converted_manRnd =
     {1'h0, dstVec_10_fp32[22:13]}
-    + {10'h0, dstVec_10_fp32[12] & ((|(dstVec_10_fp32[11:0])) | dstVec_10_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_10_fp32[12] & ((|(dstVec_10_fp32[11:0])) | dstVec_10_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_10 =
     srcElems > 5'hA
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -629,9 +629,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_10_converted_manRnd[9:0]}}
                    : dstVec_10_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_11 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[191:176]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_11_fp32_T_1 = raw_11[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_11 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[191:176]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_11_fp32_T_1 = raw_11[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_11_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_11[15:0], 16'h0}
@@ -644,10 +644,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_11[14:10])) ? 8'hFF : {3'h0, raw_11[14:10]} + 8'h70,
                   raw_11[9:0],
                   13'h0}}
-          : raw_11;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_11;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_11_converted_manRnd =
     {1'h0, dstVec_11_fp32[22:13]}
-    + {10'h0, dstVec_11_fp32[12] & ((|(dstVec_11_fp32[11:0])) | dstVec_11_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_11_fp32[12] & ((|(dstVec_11_fp32[11:0])) | dstVec_11_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_11 =
     srcElems > 5'hB
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -678,9 +678,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_11_converted_manRnd[9:0]}}
                    : dstVec_11_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_12 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[207:192]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_12_fp32_T_1 = raw_12[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_12 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[207:192]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_12_fp32_T_1 = raw_12[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_12_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_12[15:0], 16'h0}
@@ -693,10 +693,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_12[14:10])) ? 8'hFF : {3'h0, raw_12[14:10]} + 8'h70,
                   raw_12[9:0],
                   13'h0}}
-          : raw_12;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_12;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_12_converted_manRnd =
     {1'h0, dstVec_12_fp32[22:13]}
-    + {10'h0, dstVec_12_fp32[12] & ((|(dstVec_12_fp32[11:0])) | dstVec_12_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_12_fp32[12] & ((|(dstVec_12_fp32[11:0])) | dstVec_12_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_12 =
     srcElems > 5'hC
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -727,9 +727,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_12_converted_manRnd[9:0]}}
                    : dstVec_12_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_13 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[223:208]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_13_fp32_T_1 = raw_13[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_13 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[223:208]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_13_fp32_T_1 = raw_13[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_13_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_13[15:0], 16'h0}
@@ -742,10 +742,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_13[14:10])) ? 8'hFF : {3'h0, raw_13[14:10]} + 8'h70,
                   raw_13[9:0],
                   13'h0}}
-          : raw_13;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_13;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_13_converted_manRnd =
     {1'h0, dstVec_13_fp32[22:13]}
-    + {10'h0, dstVec_13_fp32[12] & ((|(dstVec_13_fp32[11:0])) | dstVec_13_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_13_fp32[12] & ((|(dstVec_13_fp32[11:0])) | dstVec_13_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_13 =
     srcElems > 5'hD
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -776,9 +776,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_13_converted_manRnd[9:0]}}
                    : dstVec_13_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_14 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[239:224]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_14_fp32_T_1 = raw_14[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_14 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[239:224]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_14_fp32_T_1 = raw_14[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_14_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_14[15:0], 16'h0}
@@ -791,10 +791,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_14[14:10])) ? 8'hFF : {3'h0, raw_14[14:10]} + 8'h70,
                   raw_14[9:0],
                   13'h0}}
-          : raw_14;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_14;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_14_converted_manRnd =
     {1'h0, dstVec_14_fp32[22:13]}
-    + {10'h0, dstVec_14_fp32[12] & ((|(dstVec_14_fp32[11:0])) | dstVec_14_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_14_fp32[12] & ((|(dstVec_14_fp32[11:0])) | dstVec_14_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_14 =
     srcElems > 5'hE
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -825,9 +825,9 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_14_converted_manRnd[9:0]}}
                    : dstVec_14_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :73:7, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
-  wire [31:0]  raw_15 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[255:240]};	// src/foragerbee/scala/main/FbFormatConverter.scala:23:46, :101:34, :106:27, :107:{18,57}, :108:21
-  wire         _dstVec_15_fp32_T_1 = raw_15[14:10] == 5'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:13:16, :15:26, :61:39, :73:7, :107:18
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :75:7, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
+  wire [31:0]  raw_15 = _raw_T_30 ? 32'h0 : {16'h0, io_in_bits[255:240]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:25:46, :103:34, :108:27, :109:{18,57}, :110:21
+  wire         _dstVec_15_fp32_T_1 = raw_15[14:10] == 5'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:15:16, :17:26, :63:39, :75:7, :109:18
   wire [31:0]  dstVec_15_fp32 =
     io_cfg_srcFmt == 4'h2
       ? {raw_15[15:0], 16'h0}
@@ -840,10 +840,10 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                     : (&(raw_15[14:10])) ? 8'hFF : {3'h0, raw_15[14:10]} + 8'h70,
                   raw_15[9:0],
                   13'h0}}
-          : raw_15;	// src/foragerbee/scala/main/FbFormatConverter.scala:12:17, :13:16, :14:16, :15:{21,26}, :16:{21,26}, :17:23, :18:21, :19:{8,21,28,40}, :20:12, :23:46, :35:23, :59:35, :61:39, :107:18, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
+          : raw_15;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:14:17, :15:16, :16:16, :17:{21,26}, :18:{21,26}, :19:23, :20:21, :21:{8,21,28,40}, :22:12, :25:46, :37:23, :61:35, :63:39, :109:18, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
   wire [10:0]  dstVec_15_converted_manRnd =
     {1'h0, dstVec_15_fp32[22:13]}
-    + {10'h0, dstVec_15_fp32[12] & ((|(dstVec_15_fp32[11:0])) | dstVec_15_fp32[13])};	// src/foragerbee/scala/main/FbFormatConverter.scala:28:16, :29:23, :30:{21,29}, :31:21, :32:{28,39,48}, :33:25, :35:23, :59:35, :94:33
+    + {10'h0, dstVec_15_fp32[12] & ((|(dstVec_15_fp32[11:0])) | dstVec_15_fp32[13])};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:30:16, :31:23, :32:{21,29}, :33:21, :34:{28,39,48}, :35:25, :37:23, :61:35, :96:33
   wire [31:0]  dstVec_15 =
     srcElems[4]
       ? (_dstVec_15_T_1 | ~(_dstVec_15_T_2 | _dstVec_15_T_3 | _dstVec_15_T_5)
@@ -874,7 +874,7 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
                                          ? 10'h0
                                          : dstVec_15_converted_manRnd[9:0]}}
                    : dstVec_15_fp32)
-      : 32'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:15:21, :23:46, :26:17, :27:16, :28:16, :33:25, :34:26, :35:{23,51}, :36:{23,36}, :37:{24,32,40,50}, :38:25, :39:22, :40:24, :41:{8,16}, :42:{8,18,25}, :43:{8,22,59}, :44:8, :45:12, :49:21, :50:{19,27}, :51:16, :52:{28,39}, :53:18, :54:12, :59:35, :64:41, :66:45, :67:45, :69:{8,21,24,48,51}, :94:65, :101:21, :107:18, :108:{21,26}, src/foragerbee/scala/main/ForagerBeeConfig.scala:162:{44,53,58,67,72}, :174:66
+      : 32'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:17:21, :25:46, :28:17, :29:16, :30:16, :35:25, :36:26, :37:{23,51}, :38:{23,36}, :39:{24,32,40,50}, :40:25, :41:22, :42:24, :43:{8,16}, :44:{8,18,25}, :45:{8,22,59}, :46:8, :47:12, :51:21, :52:{19,27}, :53:16, :54:{28,39}, :55:18, :56:12, :61:35, :66:41, :68:45, :69:45, :71:{8,21,24,48,51}, :96:65, :103:21, :109:18, :110:{21,26}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:166:{44,53,58,67,72}, :178:66
   wire [511:0] convertedWide =
     dstElemBits[5:2] == 4'h8
       ? {dstVec_15,
@@ -909,81 +909,81 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
          dstVec_3[15:0],
          dstVec_2[15:0],
          dstVec_1[15:0],
-         dstVec_0[15:0]};	// src/foragerbee/scala/main/FbFormatConverter.scala:108:21, :111:23, :112:69, :113:{26,39,75}, src/foragerbee/scala/main/ForagerBeeConfig.scala:174:66
-  reg  [511:0] bufferedData;	// src/foragerbee/scala/main/FbFormatConverter.scala:118:29
-  reg  [6:0]   bufferedBytes;	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30
-  reg          bufferedLast;	// src/foragerbee/scala/main/FbFormatConverter.scala:120:29
-  wire         _GEN = isCompression | isExpansion;	// src/foragerbee/scala/main/FbFormatConverter.scala:99:35, :100:33, :128:29
-  wire         _GEN_0 = effectiveBypass | ~_GEN;	// src/foragerbee/scala/main/FbFormatConverter.scala:94:{48,83}, :95:39, :120:29, :122:25, :128:{29,45}
+         dstVec_0[15:0]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:110:21, :113:23, :114:69, :115:{26,39,75}, foragerbee/src/main/scala/hive/foragerbee/ForagerBeeConfig.scala:178:66
+  reg  [511:0] bufferedData;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:120:29
+  reg  [6:0]   bufferedBytes;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30
+  reg          bufferedLast;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:122:29
+  wire         _GEN = isCompression | isExpansion;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:101:35, :102:33, :130:29
+  wire         _GEN_0 = effectiveBypass | ~_GEN;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:{48,83}, :97:39, :122:29, :124:25, :130:{29,45}
   wire         io_out_valid_0 =
     effectiveBypass
       ? io_in_valid & ~io_flush
       : _GEN
           ? ~io_flush
             & ((|(bufferedBytes[6:5])) | bufferedLast | isExpansion & (|bufferedBytes))
-          : io_in_valid & ~io_flush;	// src/foragerbee/scala/main/FbFormatConverter.scala:94:{48,83}, :95:39, :100:33, :119:30, :120:29, :122:25, :123:{18,33,36}, :128:{29,45}, :129:{18,21,31,49,64,80}, :130:{20,37}, :153:{18,33,36}
+          : io_in_valid & ~io_flush;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:{48,83}, :97:39, :102:33, :121:30, :122:29, :124:25, :125:{18,33,36}, :130:{29,45}, :131:{18,21,31,49,64,80}, :132:{20,37}, :155:{18,33,36}
   wire         io_in_ready_0 =
     effectiveBypass
       ? io_out_ready & ~io_flush
       : _GEN
           ? ~io_flush & ~bufferedLast
             & (isExpansion ? bufferedBytes == 7'h0 : bufferedBytes < 7'h20)
-          : io_out_ready & ~io_flush;	// src/foragerbee/scala/main/FbFormatConverter.scala:94:{48,83}, :95:39, :100:33, :119:30, :120:29, :122:25, :123:36, :127:{17,33}, :128:{29,45}, :129:21, :132:23, :134:{17,30,33,47}, :135:{10,38,61}, :153:36, :157:{17,33}
-  always @(posedge clock) begin	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-    if (reset) begin	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      bufferedData <= 512'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:118:29
-      bufferedBytes <= 7'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30
-      bufferedLast <= 1'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:94:33, :120:29
+          : io_out_ready & ~io_flush;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:{48,83}, :97:39, :102:33, :121:30, :122:29, :124:25, :125:36, :129:{17,33}, :130:{29,45}, :131:21, :134:23, :136:{17,30,33,47}, :137:{10,38,61}, :155:36, :159:{17,33}
+  always @(posedge clock) begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+    if (reset) begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      bufferedData <= 512'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:120:29
+      bufferedBytes <= 7'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30
+      bufferedLast <= 1'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:33, :122:29
     end
-    else begin	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      automatic logic _io_outLast_T;	// src/foragerbee/scala/main/FbFormatConverter.scala:133:49
+    else begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      automatic logic _io_outLast_T;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:135:49
       automatic logic _GEN_1;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
       automatic logic _GEN_2;	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-      _io_outLast_T = bufferedBytes < 7'h21;	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30, :133:49
-      _GEN_1 = io_in_ready_0 & io_in_valid;	// src/foragerbee/scala/main/FbFormatConverter.scala:122:25, :127:17, :128:45, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-      _GEN_2 = io_out_ready & io_out_valid_0;	// src/foragerbee/scala/main/FbFormatConverter.scala:122:25, :123:18, :128:45, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-      if (io_flush) begin	// src/foragerbee/scala/main/FbFormatConverter.scala:81:14
-        bufferedData <= 512'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:118:29
-        bufferedBytes <= 7'h0;	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30
+      _io_outLast_T = bufferedBytes < 7'h21;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30, :135:49
+      _GEN_1 = io_in_ready_0 & io_in_valid;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:124:25, :129:17, :130:45, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+      _GEN_2 = io_out_ready & io_out_valid_0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:124:25, :125:18, :130:45, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+      if (io_flush) begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:83:14
+        bufferedData <= 512'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:120:29
+        bufferedBytes <= 7'h0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30
       end
-      else if (_GEN_0) begin	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30, :120:29, :122:25, :128:45
+      else if (_GEN_0) begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30, :122:29, :124:25, :130:45
       end
-      else begin	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30, :122:25, :128:45
-        automatic logic [1534:0] _bufferedData_T_1;	// src/foragerbee/scala/main/FbFormatConverter.scala:138:53
-        _bufferedData_T_1 = {1023'h0, convertedWide} << {1525'h0, bufferedBytes, 3'h0};	// src/foragerbee/scala/main/FbFormatConverter.scala:113:26, :119:30, :138:53
+      else begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30, :124:25, :130:45
+        automatic logic [1534:0] _bufferedData_T_1;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:140:53
+        _bufferedData_T_1 = {1023'h0, convertedWide} << {1525'h0, bufferedBytes, 3'h0};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:115:26, :121:30, :140:53
         bufferedData <=
           _GEN_2
             ? (_io_outLast_T ? 512'h0 : {256'h0, bufferedData[511:256]})
-            : {512{_GEN_1}} & _bufferedData_T_1[511:0] | bufferedData;	// src/foragerbee/scala/main/FbFormatConverter.scala:113:75, :118:29, :133:49, :137:22, :138:{20,53,77}, :142:23, :143:42, :144:22, :148:{22,38}, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+            : {512{_GEN_1}} & _bufferedData_T_1[511:0] | bufferedData;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:115:75, :120:29, :135:49, :139:22, :140:{20,53,77}, :144:23, :145:42, :146:22, :150:{22,38}, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
         if (_GEN_2)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
-          bufferedBytes <= _io_outLast_T ? 7'h0 : bufferedBytes - 7'h20;	// src/foragerbee/scala/main/FbFormatConverter.scala:119:30, :133:49, :143:42, :145:23, :149:{23,40}
+          bufferedBytes <= _io_outLast_T ? 7'h0 : bufferedBytes - 7'h20;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:121:30, :135:49, :145:42, :147:23, :151:{23,40}
         else if (_GEN_1)	// src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
           bufferedBytes <=
             bufferedBytes
             + (isCompression
                  ? {2'h0, io_inBytes[5:1]}
-                 : isExpansion ? {io_inBytes, 1'h0} : {1'h0, io_inBytes});	// src/foragerbee/scala/main/FbFormatConverter.scala:94:33, :99:35, :100:33, :101:72, :115:24, :116:{24,49}, :119:30, :139:38
+                 : isExpansion ? {io_inBytes, 1'h0} : {1'h0, io_inBytes});	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:96:33, :101:35, :102:33, :103:72, :117:24, :118:{24,49}, :121:30, :141:38
       end
       bufferedLast <=
         ~io_flush
         & (_GEN_0
              ? bufferedLast
-             : ~(_GEN_2 & _io_outLast_T) & (_GEN_1 ? io_inLast : bufferedLast));	// src/foragerbee/scala/main/FbFormatConverter.scala:120:29, :122:25, :128:45, :133:49, :137:22, :140:20, :142:23, :143:42, :146:22, :160:18, :163:18, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
+             : ~(_GEN_2 & _io_outLast_T) & (_GEN_1 ? io_inLast : bufferedLast));	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:122:29, :124:25, :130:45, :135:49, :139:22, :142:20, :144:23, :145:42, :148:22, :162:18, :165:18, src/main/scala/chisel3/util/ReadyValidIO.scala:48:35
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      `FIRRTL_BEFORE_INITIAL	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
+  `ifdef ENABLE_INITIAL_REG_	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      `FIRRTL_BEFORE_INITIAL	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
     `endif // FIRRTL_BEFORE_INITIAL
-    initial begin	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      automatic logic [31:0] _RANDOM[0:16];	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      `ifdef INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-        `INIT_RANDOM_PROLOG_	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
+    initial begin	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      automatic logic [31:0] _RANDOM[0:16];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      `ifdef INIT_RANDOM_PROLOG_	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+        `INIT_RANDOM_PROLOG_	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
+      `ifdef RANDOMIZE_REG_INIT	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
         for (logic [4:0] i = 5'h0; i < 5'h11; i += 5'h1) begin
-          _RANDOM[i] = `RANDOM;	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-        end	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
+          _RANDOM[i] = `RANDOM;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+        end	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
         bufferedData =
           {_RANDOM[5'h0],
            _RANDOM[5'h1],
@@ -1000,20 +1000,20 @@ module Fb_FbFormatConverter(	// src/foragerbee/scala/main/FbFormatConverter.scal
            _RANDOM[5'hC],
            _RANDOM[5'hD],
            _RANDOM[5'hE],
-           _RANDOM[5'hF]};	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :118:29
-        bufferedBytes = _RANDOM[5'h10][6:0];	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :119:30
-        bufferedLast = _RANDOM[5'h10][7];	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :119:30, :120:29
+           _RANDOM[5'hF]};	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :120:29
+        bufferedBytes = _RANDOM[5'h10][6:0];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :121:30
+        bufferedLast = _RANDOM[5'h10][7];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :121:30, :122:29
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
-      `FIRRTL_AFTER_INITIAL	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7
+    `ifdef FIRRTL_AFTER_INITIAL	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
+      `FIRRTL_AFTER_INITIAL	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_in_ready = io_in_ready_0;	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :122:25, :127:17, :128:45
-  assign io_out_valid = io_out_valid_0;	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :122:25, :123:18, :128:45
+  assign io_in_ready = io_in_ready_0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :124:25, :129:17, :130:45
+  assign io_out_valid = io_out_valid_0;	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :124:25, :125:18, :130:45
   assign io_out_bits =
-    effectiveBypass ? io_in_bits : _GEN ? bufferedData[255:0] : convertedWide[255:0];	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :94:{48,83}, :95:39, :113:26, :118:29, :122:25, :124:17, :128:{29,45}, :131:{17,32}, :154:{17,33}
+    effectiveBypass ? io_in_bits : _GEN ? bufferedData[255:0] : convertedWide[255:0];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :96:{48,83}, :97:39, :115:26, :120:29, :124:25, :126:17, :130:{29,45}, :133:{17,32}, :156:{17,33}
   assign io_outBytes =
-    _GEN_0 ? io_inBytes : (|(bufferedBytes[6:5])) ? 6'h20 : bufferedBytes[5:0];	// src/foragerbee/scala/main/FbFormatConverter.scala:73:7, :119:30, :120:29, :122:25, :125:17, :128:45, :129:49, :132:23
+    _GEN_0 ? io_inBytes : (|(bufferedBytes[6:5])) ? 6'h20 : bufferedBytes[5:0];	// foragerbee/src/main/scala/hive/foragerbee/FbFormatConverter.scala:75:7, :121:30, :122:29, :124:25, :127:17, :130:45, :131:49, :134:23
 endmodule
 

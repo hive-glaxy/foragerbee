@@ -17,9 +17,9 @@
     `define ASSERT_VERBOSE_COND_ 1
   `endif // ASSERT_VERBOSE_COND
 `endif // not def ASSERT_VERBOSE_COND_
-module Fb_QueenDsaRegIf_Verification_Assert();	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
-  `ifndef SYNTHESIS	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
-    always @(posedge Fb_QueenDsaRegIf.clock) begin	// src/queen/scala/common/QueenDsaRegIf.scala:55:7, :101:11
+module Fb_QueenDsaRegIf_Verification_Assert();	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
+  `ifndef SYNTHESIS	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
+    always @(posedge Fb_QueenDsaRegIf.clock) begin	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:59:7, :105:11
       if (~Fb_QueenDsaRegIf.reset
           & ~({Fb_QueenDsaRegIf.isRun_3_layerCapture,
                Fb_QueenDsaRegIf.isRun_2_layerCapture,
@@ -34,11 +34,11 @@ module Fb_QueenDsaRegIf_Verification_Assert();	// src/queen/scala/common/QueenDs
                    + {1'h0, Fb_QueenDsaRegIf.io_cmd_bits_1_valid}}
               + {1'h0,
                  {1'h0, Fb_QueenDsaRegIf.io_cmd_bits_2_valid}
-                   + {1'h0, Fb_QueenDsaRegIf.io_cmd_bits_3_valid}} == 3'h1)) begin	// src/queen/scala/common/QueenDsaRegIf.scala:55:7, :60:16, :93:55, :94:54, :95:39, :96:37, :101:{11,21,31,42,71}
-        if (`ASSERT_VERBOSE_COND_)	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
-          $error("Assertion failed: QueenDsaRegIf: QCTRL/QRD must occupy a beat alone\n");	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
-        if (`STOP_COND_)	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
-          $fatal;	// src/queen/scala/common/QueenDsaRegIf.scala:101:11
+                   + {1'h0, Fb_QueenDsaRegIf.io_cmd_bits_3_valid}} == 3'h1)) begin	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:59:7, :64:16, :97:55, :98:54, :99:39, :100:37, :105:{11,21,31,42,71}
+        if (`ASSERT_VERBOSE_COND_)	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
+          $error("Assertion failed: QueenDsaRegIf: QCTRL/QRD must occupy a beat alone\n");	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
+        if (`STOP_COND_)	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
+          $fatal;	// queen/src/main/scala/hive/queen/QueenDsaRegIf.scala:105:11
       end
     end // always @(posedge)
   `endif // not def SYNTHESIS

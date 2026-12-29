@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee 转置缓冲 —— tileSize × tileSize 寄存器阵列，行序写入、列序读出。
   *
   * 工作方式（每个 tile 两阶段，由引擎 FSM 驱动 start 与 tile 坐标）：

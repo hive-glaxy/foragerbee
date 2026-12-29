@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee Stream 总线接口定义。
   *
   * 4 条独立 Stream 通道替代 AXI4 五通道：

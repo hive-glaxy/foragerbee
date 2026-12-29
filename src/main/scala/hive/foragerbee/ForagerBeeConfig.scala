@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee DMA 配置、操作码、数据格式、命令与完成回执。
   * 数据地址为逻辑字节地址，支持非 beat 对齐搬运与精确尾部写掩码。
   */

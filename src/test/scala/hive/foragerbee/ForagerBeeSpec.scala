@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee 测试：elaboration 冒烟 + EphemeralSimulator 功能仿真。
   *
   * 功能仿真方案：

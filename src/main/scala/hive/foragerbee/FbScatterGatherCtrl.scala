@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** ForagerBee Scatter/Gather 描述符控制模块。
   *
   * 独立的纯控制模块，不包含数据路径。负责从内存中的「地址描述符表」

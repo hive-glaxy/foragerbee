@@ -1,3 +1,5 @@
+package hive.foragerbee
+
 /** ForagerBee SystemVerilog 固定导出入口
   *
   * 用法：sbt "runMain ForagerBeeElaborate"
@@ -96,5 +98,5 @@ object ForagerBeeElaborate extends App {
   }
 
   // --- 默认配置（唯一交付产物，产物路径与打包名保持不变） ---
-  emitAndZip(cfg, "src/foragerbee/verilog", "ForagerBee_rtl.zip")
+  emitAndZip(cfg, "verilog", "ForagerBee_rtl.zip")
 }

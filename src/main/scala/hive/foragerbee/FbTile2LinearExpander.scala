@@ -1,3 +1,7 @@
+package hive.foragerbee
+
+import hive.utils._
+
 /** FbTile2LinearExpander —— TILE2LINEAR / LINEAR2TILE → 4D COPY 命令展开器（纯组合逻辑）。
   *
   * 当输入命令的 op === FbOp.TILE2LINEAR 或 FbOp.LINEAR2TILE 时，将其展开为等价的 4D COPY 命令：
